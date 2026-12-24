@@ -7,11 +7,11 @@ const posts = await getPosts();
   <section class="page">
     <h1>Blog</h1>
     {posts.length === 0 && <p>No posts yet.</p>}
-    <ul class="posts">
+    <ul class="post-list">
       {posts.map((p) => (
         <li>
           <div><a href={`/blog/${p.id}/`} lang={p.data.lang}>{p.data.title}</a><p lang={p.data.lang}>{p.data.description}</p></div>
-          <time class="meta" datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+          <time class="post-date" datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
         </li>
       ))}
     </ul>

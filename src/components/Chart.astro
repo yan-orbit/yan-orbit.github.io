@@ -1,0 +1,74 @@
+---
+import Dial from './Dial.astro';
+import { projects, links } from '../data/projects';
+const at = (id: string) => projects.find((p) => p.id === id)!;
+---
+<figure class="chart-plate">
+  <div class="chart-plate-head"><span>Fig. 01 · Project constellation</span><span>01 — 06</span></div>
+  <div class="chart-svg-wrap">
+    <svg class="chart-svg" viewBox="0 0 540 416" role="group" aria-label="Star chart of projects">
+      <g aria-hidden="true">
+        <circle class="chart-ring" cx="270" cy="208" r="52" /><circle class="chart-ring dashed" cx="270" cy="208" r="96" />
+        <circle class="chart-ring" cx="270" cy="208" r="138" /><circle class="chart-ring outer" cx="270" cy="208" r="172" />
+        <path class="chart-axis" d="M270 36V380M98 208H442" />
+        <Dial cx={270} cy={208} r={172} step={5} />
+        <text class="chart-cardinal" x="270" y="24" text-anchor="middle">N · 000°</text>
+        <text class="chart-cardinal" x="454" y="211">090° E</text>
+        <text class="chart-cardinal" x="270" y="398" text-anchor="middle">S · 180°</text>
+        <text class="chart-cardinal" x="86" y="211" text-anchor="end">W 270°</text>
+        <circle class="chart-origin" cx="270" cy="208" r="2" />
+        {links.map(([a, b]) => <line class="chart-edge" data-ends={`${a} ${b}`} x1={at(a).chart.x} y1={at(a).chart.y} x2={at(b).chart.x} y2={at(b).chart.y} />)}
+      </g>
+      {projects.map(({ chart: c, ...p }) => (
+        <a href={`#${p.id}`} class="chart-node" data-id={p.id} data-no={p.no} data-name={p.name} data-text={p.text} aria-label={`Explore ${p.name}`}>
+          <circle class="node-hit" cx={c.x} cy={c.y} r="30" />
+          <circle class="node-focus-ring" cx={c.x} cy={c.y} r={p.featured ? 17 : 12} />
+          <circle class="node-halo" cx={c.x} cy={c.y} r={p.featured ? 17 : 12} />
+          {p.featured && <circle class="node-orbit-ring" cx={c.x} cy={c.y} r="10" />}
+          <circle class:list={['node-core', { secondary: !p.featured }]} cx={c.x} cy={c.y} r={p.featured ? 4.2 : 4} />
+          <text class:list={['node-label', { secondary: !p.featured }]} x={c.labelX} y={c.labelY} text-anchor={c.anchor}>{p.name}</text>
+          <text class="node-sublabel" x={c.labelX} y={c.labelY + 13} text-anchor={c.anchor}>{p.no} · {p.field.toUpperCase()}</text>
+        </a>
+      ))}
+    </svg>
+  </div>
+  <figcaption class="chart-plate-foot">
+    <span class="chart-readout"><span class="chart-readout-idx">KEY</span><span class="chart-readout-text">Every circle is a project. Lines connect projects that work together.</span></span>
+    <span class="chart-readout-hint">Select a project</span>
+  </figcaption>
+</figure>
+
+<script>
+  const nodes = [...document.querySelectorAll<SVGAElement>('.chart-node')];
+  const edges = [...document.querySelectorAll<SVGLineElement>('.chart-edge')];
+  const idx = document.querySelector('.chart-readout-idx')!;
+  const text = document.querySelector('.chart-readout-text')!;
+  const hint = document.querySelector('.chart-readout-hint')!;
+  const rest = [idx.textContent, text.textContent, hint.textContent];
+
+  function show(active: SVGAElement | null) {
+    const id = active?.dataset.id;
+    const joined = edges.filter((e) => id && e.dataset.ends!.split(' ').includes(id));
+    const near = new Set(joined.flatMap((e) => e.dataset.ends!.split(' ')));
+    nodes.forEach((n) => {
+      n.classList.toggle('is-active', n === active);
+      n.classList.toggle('is-dimmed', !!active && n !== active && !near.has(n.dataset.id!));
+    });
+    edges.forEach((e) => {
+      e.classList.toggle('is-active', joined.includes(e));
+      e.classList.toggle('is-dimmed', !!active && !joined.includes(e));
+    });
+    idx.textContent = active ? active.dataset.no! : rest[0];
+    hint.textContent = active ? 'Select to view' : rest[2];
+    if (!active) { text.textContent = rest[1]; return; }
+    const name = document.createElement('strong');
+    name.textContent = active.dataset.name!;
+    text.replaceChildren(name, ` — ${active.dataset.text}`);
+  }
+  nodes.forEach((n) => {
+    n.addEventListener('pointerenter', () => show(n));
+    n.addEventListener('pointerleave', () => show(null));
+    n.addEventListener('focus', () => show(n));
+    n.addEventListener('blur', () => show(null));
+  });
+</script>
