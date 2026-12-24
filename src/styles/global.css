@@ -97,7 +97,7 @@ footer { display: flex; justify-content: space-between; padding: 28px 0 40px; bo
 .bar nav { font-size: .875rem; }
 @media (max-width: 800px) {
   .hero { gap: 32px; }
-  .hero figure { width: 100%; max-width: 580px; margin: 0 auto; }
+  .hero figure { display: none; }
   .projects li, .history li { padding: 20px 0; }
   .projects h3 { min-width: 0; }
 }
