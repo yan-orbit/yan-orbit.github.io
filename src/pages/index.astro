@@ -13,7 +13,6 @@ const at = (id: string) => projects.find((p) => p.id === id)!;
       <p>I'm Yan, an AI engineer in Copenhagen. This is where I keep my projects and write about what I learn from them.</p>
       <div class="hero-actions" aria-label="Contact and profiles">
         <a class="action-primary" href="mailto:akira.zhangy@gmail.com">Email me</a>
-        <a class="action-secondary" href="/downloads/Yan-Zhang-CV.pdf" download="Yan-Zhang-CV.pdf">Download CV (PDF)</a>
         <div class="profile-links">
           <a href="https://github.com/AkiraWinds" aria-label="GitHub profile">GitHub <span aria-hidden="true">↗</span></a>
           <a href="https://www.linkedin.com/in/yan1113zhang/" aria-label="LinkedIn profile">LinkedIn <span aria-hidden="true">↗</span></a>
@@ -87,14 +86,15 @@ const at = (id: string) => projects.find((p) => p.id === id)!;
     </div>
   </section>
 
-  {posts.length > 0 && <section id="writing">
-    <h2>Writing</h2>
+  <section id="blog">
+    <h2>Blog</h2>
+    {posts.length === 0 && <p>No posts yet.</p>}
     <ul class="posts">
       {posts.map((p) => (
         <li><a href={`/blog/${p.id}/`} lang={p.data.lang}>{p.data.title}</a><time class="meta" datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></li>
       ))}
     </ul>
-  </section>}
+  </section>
 
   <section id="contact">
     <h2>Contact</h2>
