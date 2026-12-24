@@ -15,3 +15,14 @@ export const education = [
   { period: '2023 – 2026', role: 'Guest student, MSc in Software Design', place: 'IT University of Copenhagen',
     text: 'Distributed systems, database systems, and web frameworks and architectures.' },
 ];
+
+export const stack = [
+  { area: 'Agents', use: 'Multi-agent orchestration, tool calling and harness engineering',
+    tools: ['LangGraph', 'LangChain', 'AutoGen', 'Microsoft Agent Framework', 'Google ADK', 'MCP'] },
+  { area: 'Retrieval', use: 'Agentic RAG, GraphRAG and hybrid search',
+    tools: ['OpenSearch', 'Neo4j', 'Microsoft GraphRAG'] },
+  { area: 'Evaluation', use: 'Evaluation datasets, automated evaluators and tracing',
+    tools: ['RAGAS', 'LangSmith', 'Langfuse'] },
+  { area: 'Data & platform', use: 'Data and API pipelines, databases and deployment',
+    tools: ['Python', 'SQL', 'Docker', 'Azure', 'AWS', 'n8n'] },
+];
