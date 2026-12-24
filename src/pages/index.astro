@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import CopyEmail from '../components/CopyEmail.astro';
 import { projects, links } from '../data/projects';
 import { experience, education } from '../data/background';
 import { getPosts, formatDate } from '../data/posts';
@@ -11,12 +12,10 @@ const at = (id: string) => projects.find((p) => p.id === id)!;
     <div>
       <h1>I build agent systems, and the tools that keep them in check.</h1>
       <p>I'm Yan, an AI engineer in Copenhagen. This is where I keep my projects and write about what I learn from them.</p>
-      <div class="hero-actions" aria-label="Contact and profiles">
-        <a class="action-primary" href="mailto:akira.zhangy@gmail.com">Email me</a>
-        <div class="profile-links">
-          <a href="https://github.com/AkiraWinds" aria-label="GitHub profile">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="https://www.linkedin.com/in/yan1113zhang/" aria-label="LinkedIn profile">LinkedIn <span aria-hidden="true">↗</span></a>
-        </div>
+      <div class="hero-actions">
+        <a href="https://github.com/AkiraWinds">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/yan1113zhang/">LinkedIn <span aria-hidden="true">↗</span></a>
+        <CopyEmail />
       </div>
     </div>
     <figure>
@@ -32,7 +31,7 @@ const at = (id: string) => projects.find((p) => p.id === id)!;
           <a href={`#${p.id}`} aria-label={`Explore ${p.name}`}>
             <circle class="hit" cx={p.x} cy={p.y} r="30" />
             <circle class="star" cx={p.x} cy={p.y} r={p.r} />
-            <text x={p.x + p.r + 9} y={p.y + 6 + (p.dy ?? 0)}>{p.name}</text>
+            <text x={p.x + p.r + 9} y={p.y + 7 + (p.dy ?? 0)}>{p.name}</text>
           </a>
         ))}
       </svg>
@@ -99,7 +98,7 @@ const at = (id: string) => projects.find((p) => p.id === id)!;
   <section id="contact">
     <h2>Contact</h2>
     <div class="prose">
-      <p>Email me at <a href="mailto:akira.zhangy@gmail.com">akira.zhangy@gmail.com</a>, or find me on <a href="https://www.linkedin.com/in/yan1113zhang/">LinkedIn</a> and <a href="https://github.com/AkiraWinds">GitHub</a>.</p>
+      <p>Write to me at <CopyEmail />, or find me on <a href="https://www.linkedin.com/in/yan1113zhang/">LinkedIn</a> and <a href="https://github.com/AkiraWinds">GitHub</a>.</p>
     </div>
   </section>
 </Base>
