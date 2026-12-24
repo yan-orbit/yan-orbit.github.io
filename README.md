@@ -1,4 +1,4 @@
-# akirawinds.github.io
+# yan-orbit.github.io
 
 Personal homepage and blog, built with [Astro](https://astro.build).
 
