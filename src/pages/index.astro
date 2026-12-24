@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { projects, links } from '../data/projects';
+import { experience, education } from '../data/background';
 import { getPosts, formatDate } from '../data/posts';
 const posts = (await getPosts()).slice(0, 5);
 const at = (id: string) => projects.find((p) => p.id === id)!;
@@ -9,7 +10,7 @@ const at = (id: string) => projects.find((p) => p.id === id)!;
   <section class="hero">
     <div>
       <h1>I build agent systems, and the tools that keep them in check.</h1>
-      <p>I'm Yan, based in Copenhagen. This is where I keep my projects and write about what I learn from them.</p>
+      <p>I'm Yan, an AI engineer in Copenhagen. This is where I keep my projects and write about what I learn from them.</p>
     </div>
     <figure>
       <svg viewBox="0 0 640 460" role="group" aria-label="Star chart of projects">
@@ -32,6 +33,15 @@ const at = (id: string) => projects.find((p) => p.id === id)!;
     </figure>
   </section>
 
+  <section id="about">
+    <h2>About</h2>
+    <div class="prose">
+      <p>I'm an AI engineer at Shine, where I work on a virtual assistant. Most of my time goes into agent workflows, retrieval, and evaluation: finding out whether a system really works, and where it fails.</p>
+      <p>I came to this through IT & Cognition at the University of Copenhagen. My thesis compared small and large language models on graph-based agentic RAG, and that question still runs through my side projects.</p>
+      <p>I speak Chinese, English, Danish and Japanese. Away from the keyboard I play badminton, swim, hike and bake.</p>
+    </div>
+  </section>
+
   <section id="projects">
     <h2>Projects</h2>
     <ul class="projects">
@@ -45,6 +55,30 @@ const at = (id: string) => projects.find((p) => p.id === id)!;
     </ul>
   </section>
 
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="history">
+      {experience.map((e) => (
+        <li>
+          <span class="meta">{e.period}</span>
+          <div><h3>{e.role}, {e.place}</h3><p>{e.text}</p></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <ul class="history">
+      {education.map((e) => (
+        <li>
+          <span class="meta">{e.period}</span>
+          <div><h3>{e.role}, {e.place}</h3><p>{e.text}</p></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <section>
     <h2>Writing</h2>
     {posts.length === 0 && <p>No posts yet.</p>}
@@ -53,5 +87,12 @@ const at = (id: string) => projects.find((p) => p.id === id)!;
         <li><a href={`/blog/${p.id}/`} lang={p.data.lang}>{p.data.title}</a><time class="meta" datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></li>
       ))}
     </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="prose">
+      <p>Email me at <a href="mailto:akira.zhangy@gmail.com">akira.zhangy@gmail.com</a>, or find me on <a href="https://www.linkedin.com/in/yan1113zhang/">LinkedIn</a> and <a href="https://github.com/AkiraWinds">GitHub</a>.</p>
+    </div>
   </section>
 </Base>

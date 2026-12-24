@@ -48,6 +48,12 @@ section > p { margin: 0; }
 .projects li { display: grid; grid-template-columns: 11rem 1fr auto; gap: 4px 24px; align-items: baseline; scroll-margin-top: 32px; }
 .projects li:target h3 a { color: var(--star); }
 .projects p { margin: 0; max-width: 56ch; }
+.history { display: grid; gap: 28px; }
+.history li { display: grid; grid-template-columns: 11rem 1fr; gap: 4px 24px; align-items: baseline; }
+.history p { margin: 6px 0 0; max-width: 60ch; }
+.prose { max-width: 62ch; }
+.prose p { margin: 0 0 1em; }
+.prose p:last-child { margin: 0; }
 .posts { display: grid; gap: 20px; }
 .posts li { display: flex; justify-content: space-between; gap: 24px; align-items: baseline; }
 .posts a { font-weight: 550; }
@@ -71,6 +77,8 @@ footer { display: flex; justify-content: space-between; padding: 28px 0 40px; bo
   section:not(.hero, .page) { grid-template-columns: 1fr; padding: 40px 0; }
   .projects li { grid-template-columns: 1fr auto; }
   .projects p { grid-column: 1 / -1; grid-row: 2; }
+  .history li { grid-template-columns: 1fr; }
+  .bar nav { gap: 20px; }
   .posts li { flex-direction: column; gap: 2px; }
   figure text { font-size: 24px; }
 }
