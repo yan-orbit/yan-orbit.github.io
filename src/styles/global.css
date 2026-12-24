@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#e9eff3, #101d2e);
+  --ink: light-dark(#17304f, #dde7ef);
+  --soft: light-dark(#4c627b, #9db0c3);
+  --line: light-dark(#bccad6, #2b405a);
+  --star: light-dark(#b8432a, #f0a58f);
+  --code: light-dark(#dce5eb, #18293e);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0 auto; max-width: 1120px; padding: 0 clamp(20px, 4vw, 48px);
+  background: var(--paper); color: var(--ink);
+  font: 400 1.0625rem/1.65 'Schibsted Grotesk Variable', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+}
+a { color: inherit; text-decoration-color: var(--star); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { color: var(--star); }
+:focus-visible { outline: 2px solid var(--star); outline-offset: 4px; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 4.2vw, 3.25rem); font-weight: 650; letter-spacing: -0.025em; }
+h2 { font-size: 1.6rem; font-weight: 650; letter-spacing: -0.015em; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+ul { list-style: none; padding: 0; margin: 0; }
+.meta { color: var(--soft); font-size: .9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 24px 0; }
+.bar a { text-decoration: none; display: inline-block; padding: 6px 0; }
+.bar .name { font-weight: 650; }
+.bar nav { display: flex; gap: 24px; }
+.bar [aria-current] { text-decoration: underline; text-decoration-color: var(--star); }
+
+.hero { display: grid; grid-template-columns: 5fr 6fr; gap: 40px; align-items: center; padding: 32px 0 72px; }
+.hero p { color: var(--soft); font-size: 1.15rem; max-width: 34ch; margin: 24px 0 0; }
+figure { margin: 0; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { color: var(--soft); font-size: .9375rem; text-align: center; text-wrap: balance; margin-top: 8px; }
+.grid { fill: none; stroke: var(--line); stroke-width: 1; }
+.links { stroke: var(--ink); stroke-width: 1.5; }
+.star { fill: var(--star); stroke: var(--paper); stroke-width: 5; paint-order: stroke; }
+.hit { fill: transparent; }
+figure text { fill: var(--ink); font-size: 19px; font-weight: 550; stroke: var(--paper); stroke-width: 6; paint-order: stroke; }
+figure a:hover text { fill: var(--star); }
+
+section:not(.hero, .page) { display: grid; grid-template-columns: 1fr 3fr; gap: 24px 40px; padding: 48px 0; border-top: 1px solid var(--line); }
+section > p { margin: 0; }
+.projects { display: grid; gap: 32px; }
+.projects li { display: grid; grid-template-columns: 11rem 1fr auto; gap: 4px 24px; align-items: baseline; scroll-margin-top: 32px; }
+.projects li:target h3 a { color: var(--star); }
+.projects p { margin: 0; max-width: 56ch; }
+.posts { display: grid; gap: 20px; }
+.posts li { display: flex; justify-content: space-between; gap: 24px; align-items: baseline; }
+.posts a { font-weight: 550; }
+.posts p { margin: 4px 0 0; color: var(--soft); }
+
+.page, article { max-width: 720px; padding: 40px 0 96px; }
+.page h1 { margin-bottom: 40px; }
+article h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 12px; }
+article h2 { margin: 2.2em 0 .6em; font-size: 1.4rem; }
+article > time { display: block; margin-bottom: 40px; }
+article img { max-width: 100%; height: auto; }
+article pre { padding: 20px; border-radius: 6px; overflow-x: auto; font-size: .9rem; line-height: 1.6; }
+article :not(pre) > code { background: var(--code); padding: .15em .35em; border-radius: 4px; font-size: .9em; overflow-wrap: anywhere; }
+article blockquote { margin: 1.5em 0; padding: 0 0 0 1.5em; color: var(--soft); }
+article ul { list-style: disc; padding-left: 1.3em; }
+
+footer { display: flex; justify-content: space-between; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; padding: 16px 0 48px; }
+  section:not(.hero, .page) { grid-template-columns: 1fr; padding: 40px 0; }
+  .projects li { grid-template-columns: 1fr auto; }
+  .projects p { grid-column: 1 / -1; grid-row: 2; }
+  .posts li { flex-direction: column; gap: 2px; }
+  figure text { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

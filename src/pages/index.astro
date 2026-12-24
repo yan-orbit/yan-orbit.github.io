@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects, links } from '../data/projects';
+import { getPosts, formatDate } from '../data/posts';
+const posts = (await getPosts()).slice(0, 5);
+const at = (id: string) => projects.find((p) => p.id === id)!;
+---
+<Base title="Yan Zhang" description="Yan Zhang builds agent systems and the tools that keep them in check. Projects and writing.">
+  <section class="hero">
+    <div>
+      <h1>I build agent systems, and the tools that keep them in check.</h1>
+      <p>I'm Yan, based in Copenhagen. This is where I keep my projects and write about what I learn from them.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 640 460" role="group" aria-label="Star chart of projects">
+        <g class="grid" aria-hidden="true">
+          <circle cx="320" cy="230" r="70" /><circle cx="320" cy="230" r="145" /><circle cx="320" cy="230" r="220" />
+          <path d="M320 10V450M100 230H540M164 74 476 386M476 74 164 386" />
+        </g>
+        <g class="links" aria-hidden="true">
+          {links.map(([a, b]) => <line x1={at(a).x} y1={at(a).y} x2={at(b).x} y2={at(b).y} />)}
+        </g>
+        {projects.map((p) => (
+          <a href={`#${p.id}`}>
+            <circle class="hit" cx={p.x} cy={p.y} r="30" />
+            <circle class="star" cx={p.x} cy={p.y} r={p.r} />
+            <text x={p.x + p.r + 9} y={p.y + 6 + (p.dy ?? 0)}>{p.name}</text>
+          </a>
+        ))}
+      </svg>
+      <figcaption>Each star is a project. A line means one uses the other.</figcaption>
+    </figure>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <ul class="projects">
+      {projects.map((p) => (
+        <li id={p.id}>
+          <h3><a href={p.url}>{p.name}</a></h3>
+          <p>{p.text}</p>
+          <span class="meta">{p.year}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Writing</h2>
+    {posts.length === 0 && <p>No posts yet.</p>}
+    <ul class="posts">
+      {posts.map((p) => (
+        <li><a href={`/blog/${p.id}/`} lang={p.data.lang}>{p.data.title}</a><time class="meta" datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></li>
+      ))}
+    </ul>
+  </section>
+</Base>
