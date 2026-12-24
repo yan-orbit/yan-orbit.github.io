@@ -11,6 +11,14 @@ const at = (id: string) => projects.find((p) => p.id === id)!;
     <div>
       <h1>I build agent systems, and the tools that keep them in check.</h1>
       <p>I'm Yan, an AI engineer in Copenhagen. This is where I keep my projects and write about what I learn from them.</p>
+      <div class="hero-actions" aria-label="Contact and profiles">
+        <a class="action-primary" href="mailto:akira.zhangy@gmail.com">Email me</a>
+        <a class="action-secondary" href="/downloads/Yan-Zhang-CV.pdf" download="Yan-Zhang-CV.pdf">Download CV (PDF)</a>
+        <div class="profile-links">
+          <a href="https://github.com/AkiraWinds" aria-label="GitHub profile">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/yan1113zhang/" aria-label="LinkedIn profile">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </div>
     <figure>
       <svg viewBox="0 0 640 460" role="group" aria-label="Star chart of projects">
@@ -22,7 +30,7 @@ const at = (id: string) => projects.find((p) => p.id === id)!;
           {links.map(([a, b]) => <line x1={at(a).x} y1={at(a).y} x2={at(b).x} y2={at(b).y} />)}
         </g>
         {projects.map((p) => (
-          <a href={`#${p.id}`}>
+          <a href={`#${p.id}`} aria-label={`Explore ${p.name}`}>
             <circle class="hit" cx={p.x} cy={p.y} r="30" />
             <circle class="star" cx={p.x} cy={p.y} r={p.r} />
             <text x={p.x + p.r + 9} y={p.y + 6 + (p.dy ?? 0)}>{p.name}</text>
@@ -31,15 +39,6 @@ const at = (id: string) => projects.find((p) => p.id === id)!;
       </svg>
       <figcaption>Each star is a project. A line means one uses the other.</figcaption>
     </figure>
-  </section>
-
-  <section id="about">
-    <h2>About</h2>
-    <div class="prose">
-      <p>I'm an AI engineer at Shine, where I work on a virtual assistant. Most of my time goes into agent workflows, retrieval, and evaluation: finding out whether a system really works, and where it fails.</p>
-      <p>I came to this through IT & Cognition at the University of Copenhagen. My thesis compared small and large language models on graph-based agentic RAG, and that question still runs through my side projects.</p>
-      <p>I speak Chinese and English. Away from the keyboard I play badminton, swim, hike and bake.</p>
-    </div>
   </section>
 
   <section id="projects">
@@ -79,15 +78,23 @@ const at = (id: string) => projects.find((p) => p.id === id)!;
     </ul>
   </section>
 
-  <section>
+  <section id="about">
+    <h2>About</h2>
+    <div class="prose">
+      <p>I'm an AI engineer at Shine, where I work on a virtual assistant. Most of my time goes into agent workflows, retrieval, and evaluation: finding out whether a system really works, and where it fails.</p>
+      <p>I came to this through IT & Cognition at the University of Copenhagen. My thesis compared small and large language models on graph-based agentic RAG, and that question still runs through my side projects.</p>
+      <p>I speak Chinese and English. Away from the keyboard I play badminton, swim, hike and bake.</p>
+    </div>
+  </section>
+
+  {posts.length > 0 && <section id="writing">
     <h2>Writing</h2>
-    {posts.length === 0 && <p>No posts yet.</p>}
     <ul class="posts">
       {posts.map((p) => (
         <li><a href={`/blog/${p.id}/`} lang={p.data.lang}>{p.data.title}</a><time class="meta" datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></li>
       ))}
     </ul>
-  </section>
+  </section>}
 
   <section id="contact">
     <h2>Contact</h2>
