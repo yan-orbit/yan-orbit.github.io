@@ -1,12 +1,16 @@
 ---
 import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
+import CopyEmail from '../components/CopyEmail.astro';
+import Icon from '../components/Icon.astro';
 interface Props { title: string; description: string; lang?: string }
 const { title, description, lang = 'en' } = Astro.props;
 const path = Astro.url.pathname;
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -17,19 +21,50 @@ const path = Astro.url.pathname;
     <link rel="canonical" href={new URL(path, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="Yan Zhang" href="/rss.xml" />
+    <script is:inline>
+      // Set the theme before the page paints: the visitor's choice, or their system setting.
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
   </head>
-  <body>
-    <header class="bar">
-      <a class="name" href="/">Yan Zhang</a>
-      <nav lang="en" aria-label="Main navigation">
-        <a href="/#projects">Projects</a>
-        <a href="/#experience">Experience</a>
-        <a href="/#about">About</a>
-        <a href="/blog/" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Blog</a>
-        <a href="/#contact">Contact</a>
-      </nav>
-    </header>
-    <main><slot /></main>
-    <footer lang="en"><span>Yan Zhang, Copenhagen</span><a href="/rss.xml">RSS</a></footer>
+  <body class="atlas">
+    <div class="atlas-wrap" id="top">
+      <div class="atlas-strip" lang="en">
+        <span class="atlas-strip-coords"><span class="atlas-dot" aria-hidden="true"></span>55.68° N · 12.57° E · Copenhagen</span>
+        <span class="atlas-strip-edition">Portfolio · 2026</span>
+      </div>
+      <header class="atlas-header" lang="en">
+        <a href="/" class="wordmark">
+          <svg class="wordmark-mark" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring-outer" cx="12" cy="12" r="9.5" /><circle class="ring-inner" cx="12" cy="12" r="4.5" /><circle class="mark-center" cx="12" cy="12" r="1.4" /><circle class="mark-orbit" cx="18.7" cy="5.3" r="2.2" /></svg>
+          <span><span class="wordmark-first">Yan</span> <span class="wordmark-last">Zhang</span></span>
+        </a>
+        <nav class="atlas-nav" aria-label="Main navigation">
+          <a href="/#projects">Projects</a>
+          <a href="/blog/" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Blog</a>
+          <a href="/#about">About</a>
+          <a href="/#experience">Experience</a>
+          <a href="/#contact">Contact <Icon /></a>
+        </nav>
+        <button type="button" class="theme-switch"><span class="to-night"><Icon name="moon" size={14} /><span>Night</span></span><span class="to-day"><Icon name="sun" size={14} /><span>Day</span></span></button>
+      </header>
+      <main><slot /></main>
+      <footer class="atlas-footer" lang="en">
+        <span>© 2026 Yan Zhang</span>
+        <span class="footer-note">A small corner of the internet. Made with intent.</span>
+        <div class="footer-links">
+          <a href="https://github.com/AkiraWinds">GitHub <Icon size={11} /></a>
+          <a href="https://www.linkedin.com/in/yan1113zhang/">LinkedIn <Icon size={11} /></a>
+          <CopyEmail label="Copy email address"><Icon name="mail" size={14} /></CopyEmail>
+        </div>
+      </footer>
+    </div>
+    <script>
+      const root = document.documentElement;
+      document.querySelector('.theme-switch')!.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+      });
+    </script>
   </body>
 </html>

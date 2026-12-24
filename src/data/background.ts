@@ -1,28 +1,28 @@
 export const experience = [
-  { period: 'Mar 2026 – now', role: 'Junior AI Engineer', place: 'Shine',
-    text: 'I work on the virtual assistant: data pipelines with PII redaction, evaluation datasets and automated evaluators, and the move from Google ADK to LangGraph.' },
-  { period: 'Jul 2025 – Feb 2026', role: 'AI Engineer, student worker', place: 'Stibo DX',
-    text: 'Built a multi-agent RAG system for documentation and Jira workflows, with hybrid retrieval on OpenSearch and a large evaluation of small and large language models.' },
-  { period: 'Feb 2025 – Jul 2025', role: 'Master thesis student', place: 'Stibo Systems',
-    text: 'Built a working AI copilot prototype that reasons over enterprise documentation with GraphRAG and Neo4j, then generates and runs API calls.' },
-  { period: 'Dec 2022 – Jun 2023', role: 'NLP student worker', place: 'Himalaya',
-    text: 'Collected, annotated and cleaned audio data for a voice recognition and generation model.' },
+  { period: 'MAR 2026 — NOW', role: 'Junior AI Engineer', place: 'Shine',
+    text: 'Virtual assistant workflows, PII-redacted data pipelines, and automated evaluation. From Google ADK to LangGraph.' },
+  { period: 'JUL 2025 — FEB 2026', role: 'AI Engineer · Student worker', place: 'Stibo DX',
+    text: 'Multi-agent RAG for documentation and Jira workflows, hybrid retrieval, and small vs. large language model evaluation.' },
+  { period: 'FEB 2025 — JUL 2025', role: 'Master thesis student', place: 'Stibo Systems',
+    text: 'An enterprise AI copilot prototype with GraphRAG, Neo4j, and generated API calls.' },
+  { period: 'DEC 2022 — JUN 2023', role: 'NLP · Student worker', place: 'Himalaya',
+    text: 'Audio collection, annotation, and preparation for speech recognition and generation.' },
 ];
 
-export const education = [
-  { period: '2023 – 2026', role: 'MSc in IT & Cognition', place: 'University of Copenhagen',
-    text: 'Thesis: Evaluating SLMs vs. LLMs through Graph-Based Agentic RAG.' },
-  { period: '2023 – 2026', role: 'Guest student, MSc in Software Design', place: 'IT University of Copenhagen',
-    text: 'Distributed systems, database systems, and web frameworks and architectures.' },
-];
+export const education = {
+  period: 'EDUCATION / 2023 — 2026', role: 'MSc in IT & Cognition', place: 'University of Copenhagen',
+  text: 'Guest studies in Software Design · IT University of Copenhagen',
+};
 
 export const stack = [
-  { area: 'Agents', use: 'Multi-agent orchestration, tool calling and harness engineering',
+  { area: 'Agents', use: 'Multi-agent orchestration, tool calling, Skills and harness engineering',
     tools: ['LangGraph', 'LangChain', 'AutoGen', 'Microsoft Agent Framework', 'Google ADK', 'MCP'] },
-  { area: 'Retrieval', use: 'Agentic RAG, GraphRAG and hybrid search',
+  { area: 'Retrieval', use: 'Agentic RAG, GraphRAG, vector search and hybrid retrieval',
     tools: ['OpenSearch', 'Neo4j', 'Microsoft GraphRAG'] },
-  { area: 'Evaluation', use: 'Evaluation datasets, automated evaluators and tracing',
+  { area: 'Evaluation', use: 'Evaluation datasets, automated evaluators, tracing and model comparison',
     tools: ['RAGAS', 'LangSmith', 'Langfuse'] },
-  { area: 'Data & platform', use: 'Data and API pipelines, databases and deployment',
-    tools: ['Python', 'SQL', 'Docker', 'Azure', 'AWS', 'n8n'] },
+  { area: 'Data & platform', use: 'Data and API pipelines, database management, model integration and deployment',
+    tools: ['Python', 'SQL', 'Docker', 'Azure', 'AWS', 'n8n', 'GitHub', 'Azure OpenAI APIs'] },
+  { area: 'NLP & machine learning', use: 'Language processing, data science, random forests, Bayesian optimization and multimodal analysis',
+    tools: ['NLTK', 'spaCy', 'pandas'] },
 ];

@@ -1,0 +1,12 @@
+---
+// Tick marks around a circle, like the edge of a star chart.
+interface Props { cx: number; cy: number; r: number; step: number }
+const { cx, cy, r, step } = Astro.props;
+const d = Array.from({ length: 360 / step }, (_, i) => i * step).map((deg) => {
+  const a = (deg * Math.PI) / 180;
+  const inner = r - (deg % 90 === 0 ? 6.8 : 4);
+  const at = (n: number) => `${(cx + n * Math.cos(a)).toFixed(2)} ${(cy + n * Math.sin(a)).toFixed(2)}`;
+  return `M${at(inner)}L${at(r)}`;
+}).join('');
+---
+<path class="chart-tick" d={d} />

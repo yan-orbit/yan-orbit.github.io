@@ -1,119 +1,131 @@
 ---
 import Base from '../layouts/Base.astro';
+import Chart from '../components/Chart.astro';
 import CopyEmail from '../components/CopyEmail.astro';
-import { projects, links } from '../data/projects';
+import Diagram from '../components/Diagram.astro';
+import Icon from '../components/Icon.astro';
+import Dial from '../components/Dial.astro';
+import { projects } from '../data/projects';
 import { experience, education, stack } from '../data/background';
 import { getPosts, formatDate } from '../data/posts';
 const posts = (await getPosts()).slice(0, 5);
-const at = (id: string) => projects.find((p) => p.id === id)!;
 ---
-<Base title="Yan Zhang" description="Yan Zhang builds agent systems and the tools that keep them in check. Projects and writing.">
-  <section class="hero">
-    <div>
-      <h1>I build agent systems, and the tools that keep them in check.</h1>
-      <p>I'm Yan, an AI engineer in Copenhagen. This is where I keep my projects and write about what I learn from them.</p>
-      <div class="hero-actions">
-        <a href="https://github.com/AkiraWinds">GitHub <span aria-hidden="true">↗</span></a>
-        <a href="https://www.linkedin.com/in/yan1113zhang/">LinkedIn <span aria-hidden="true">↗</span></a>
-        <CopyEmail />
+<Base title="Yan Zhang — AI engineer & builder" description="Agent systems, retrieval, and the tools that keep them in check. Projects and background of Yan Zhang, an AI engineer in Copenhagen.">
+  <section class="hero-atlas">
+    <div class="hero-copy">
+      <span class="mono-label hero-eyebrow"><span class="atlas-dot" aria-hidden="true"></span>AI Engineer · Copenhagen</span>
+      <h1>I build agent systems, and the tools that keep them <span class="accent-phrase">in check.</span></h1>
+      <p class="hero-lead">I'm Yan. I work at the intersection of agents, retrieval, and evaluation — turning ideas into systems you can actually trust.</p>
+      <div class="hero-links">
+        <a href="https://github.com/AkiraWinds">GitHub <Icon size={17} /></a>
+        <a href="https://www.linkedin.com/in/yan1113zhang/">LinkedIn <Icon size={17} /></a>
+        <CopyEmail class="hero-email" />
+      </div>
+      <div class="hero-meta"><span>Now<strong>Building at Shine</strong></span><span>Focus<strong>Agents · Retrieval · Evaluation</strong></span></div>
+    </div>
+    <Chart />
+  </section>
+
+  <section id="projects" class="atlas-section">
+    <div class="section-head">
+      <div><span class="mono-label">01 / Selected work</span><h2>A few things I've built.</h2><p class="section-note">Figures are concept diagrams of each idea, not product screenshots.</p></div>
+      <a class="btn-text" href="https://github.com/AkiraWinds">All on GitHub <Icon size={14} /></a>
+    </div>
+    <div class="plate-grid-featured">
+      {projects.filter((p) => p.featured).map((p) => (
+        <article class="plate plate-featured" id={p.id}>
+          <div class="diagram-frame">
+            <div class="diagram-meta"><span>Plate {p.no} · {p.figure}</span><span>{p.year}</span></div>
+            <Diagram id={p.id} />
+            <div class="diagram-foot"><span>Concept diagram · not a screenshot</span><span>{p.flow}</span></div>
+          </div>
+          <div class="plate-body">
+            <div class="plate-kicker"><span class="plate-badge">{p.no}</span><span>{p.kicker}</span></div>
+            <h3><a href={p.url}>{p.name}<Icon size={19} /></a></h3>
+            <p class="plate-desc">{p.text}</p>
+            <div class="plate-tags">{p.tags!.map((t) => <span>{t}</span>)}</div>
+            <div class="plate-repo"><a href={p.url} aria-label={`View ${p.name} repository`}><Icon name="github" size={14} /> View repository <Icon /></a></div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="index-ledger">
+      <div class="ledger-head" aria-hidden="true"><span>No.</span><span>More explorations</span><span>Summary</span><span class="ledger-cat">Field</span><span>Year</span><span></span></div>
+      {projects.filter((p) => !p.featured).map((p) => (
+        <a id={p.id} class="ledger-row" href={p.url}>
+          <span class="ledger-idx">{p.no}</span><span class="ledger-name">{p.name}</span><span class="ledger-desc">{p.text}</span>
+          <span class="ledger-cat">{p.field}</span><span class="ledger-year">{p.year}</span><Icon size={16} />
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="blog" class="atlas-section split-section">
+    <div class="section-side"><span class="mono-label">02 / Field notes</span><h2>Blog.</h2></div>
+    {posts.length === 0 ? (
+      <div class="blog-empty"><span class="blog-status"><span class="blog-status-dot" aria-hidden="true"></span>Not published yet</span><h3>A space for writing.</h3><p>No posts yet. Future writing will live here.</p><span class="blog-index mono-label">The index is still open.</span></div>
+    ) : (
+      <div>
+        <ul class="post-list">
+          {posts.map((p) => (
+            <li><a href={`/blog/${p.id}/`} lang={p.data.lang}>{p.data.title}</a><time class="post-date" datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></li>
+          ))}
+        </ul>
+        <p class="blog-more"><a class="btn-text" href="/blog/">All posts</a></p>
+      </div>
+    )}
+  </section>
+
+  <section id="about" class="atlas-section split-section">
+    <div class="section-side"><span class="mono-label">03 / The person</span><h2>A little about me.</h2><span class="location-line"><Icon name="map-pin" /> Copenhagen, Denmark</span></div>
+    <div class="about-body">
+      <p class="about-lead">I'm interested in what happens between “it works” and “we can trust it.”</p>
+      <p>I'm an AI engineer at Shine, where I work on a virtual assistant. Most of my time goes into agent workflows, retrieval, and evaluation: finding out whether a system really works, and where it fails.</p>
+      <p>I came to this through IT & Cognition at the University of Copenhagen. My thesis compared small and large language models on graph-based agentic RAG — a question that still runs through my side projects.</p>
+      <p class="about-note">Away from the keyboard: badminton, swimming, hiking, and baking.<br />I speak Chinese and English.</p>
+      <div class="stack-section" id="stack">
+        <h3>What I work with.</h3>
+        <dl class="stack-list">
+          {stack.map((s) => (
+            <div class="stack-row"><dt>{s.area}</dt><dd><ul class="stack-tools">{s.tools.map((t) => <li>{t}</li>)}</ul><p class="stack-description">{s.use}</p></dd></div>
+          ))}
+        </dl>
       </div>
     </div>
-    <figure>
-      <svg viewBox="98 8 444 444" role="group" aria-label="Star chart of projects">
-        <g class="grid" aria-hidden="true">
-          <circle cx="320" cy="230" r="70" /><circle cx="320" cy="230" r="145" /><circle cx="320" cy="230" r="220" />
-          <path d="M320 10V450M100 230H540M164 74 476 386M476 74 164 386" />
-        </g>
-        <g class="links" aria-hidden="true">
-          {links.map(([a, b]) => <line x1={at(a).x} y1={at(a).y} x2={at(b).x} y2={at(b).y} />)}
-        </g>
-        {projects.map((p) => (
-          <a href={`#${p.id}`} aria-label={`Explore ${p.name}`}>
-            <circle class="hit" cx={p.x} cy={p.y} r="30" />
-            <circle class="star" cx={p.x} cy={p.y} r={p.r} />
-            <text x={p.x + p.r + 9} y={p.y + 7 + (p.dy ?? 0)}>{p.name}</text>
-          </a>
-        ))}
-      </svg>
-      <figcaption>Each star is a project. A line means one uses the other.</figcaption>
-    </figure>
   </section>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <ul class="projects">
-      {projects.map((p) => (
-        <li id={p.id}>
-          <h3><a href={p.url}>{p.name}</a></h3>
-          <p>{p.text}</p>
-          <span class="meta">{p.year}</span>
-        </li>
+  <section id="experience" class="atlas-section split-section">
+    <div class="section-side"><span class="mono-label">04 / Along the way</span><h2>Experience.</h2></div>
+    <div class="exp-list">
+      {experience.map((e, i) => (
+        <div class="exp-row">
+          <div class="exp-period"><span class:list={['exp-marker', { current: i === 0 }]} aria-hidden="true"></span>{e.period}</div>
+          <div><div class="exp-head"><h3>{e.role}</h3><span class="exp-place">{e.place}</span></div><p class="exp-text">{e.text}</p></div>
+        </div>
       ))}
-    </ul>
-  </section>
-
-  <section id="experience">
-    <h2>Experience</h2>
-    <ul class="history">
-      {experience.map((e) => (
-        <li>
-          <span class="meta">{e.period}</span>
-          <div><h3>{e.role}, {e.place}</h3><p>{e.text}</p></div>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section id="stack">
-    <h2>Stack</h2>
-    <ul class="history">
-      {stack.map((s) => (
-        <li>
-          <h3 class="area">{s.area}</h3>
-          <div>
-            <ul class="tools">{s.tools.map((t) => <li>{t}</li>)}</ul>
-            <p>{s.use}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section id="education">
-    <h2>Education</h2>
-    <ul class="history">
-      {education.map((e) => (
-        <li>
-          <span class="meta">{e.period}</span>
-          <div><h3>{e.role}, {e.place}</h3><p>{e.text}</p></div>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section id="about">
-    <h2>About</h2>
-    <div class="prose">
-      <p>I'm an AI engineer at Shine, where I work on a virtual assistant. Most of my time goes into agent workflows, retrieval, and evaluation: finding out whether a system really works, and where it fails.</p>
-      <p>I came to this through IT & Cognition at the University of Copenhagen. My thesis compared small and large language models on graph-based agentic RAG, and that question still runs through my side projects.</p>
-      <p>I speak Chinese and English. Away from the keyboard I play badminton, swim, hike and bake.</p>
+      <div class="exp-row education">
+        <div class="exp-period">{education.period}</div>
+        <div><div class="exp-head"><h3>{education.role}</h3><span class="exp-place">{education.place}</span></div><p class="exp-text small">{education.text}</p></div>
+      </div>
     </div>
   </section>
 
-  <section id="blog">
-    <h2>Blog</h2>
-    {posts.length === 0 && <p>No posts yet.</p>}
-    <ul class="posts">
-      {posts.map((p) => (
-        <li><a href={`/blog/${p.id}/`} lang={p.data.lang}>{p.data.title}</a><time class="meta" datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></li>
-      ))}
-    </ul>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <div class="prose">
-      <p>Write to me at <CopyEmail />, or find me on <a href="https://www.linkedin.com/in/yan1113zhang/">LinkedIn</a> and <a href="https://github.com/AkiraWinds">GitHub</a>.</p>
+  <section id="contact" class="atlas-section">
+    <div class="contact-grid">
+      <div class="contact-copy">
+        <span class="mono-label">05 / Say hello</span>
+        <h2>Good systems start<br />with a conversation.</h2>
+        <p>Agents, retrieval, evaluation — or something you're building.<br />I'd be happy to hear about it.</p>
+        <CopyEmail class="contact-email"> <Icon size={22} /></CopyEmail>
+      </div>
+      <div class="contact-emblem" aria-hidden="true">
+        <svg viewBox="0 0 220 220">
+          <circle class="chart-ring outer" cx="110" cy="110" r="96" /><circle class="chart-ring dashed" cx="110" cy="110" r="68" /><circle class="chart-ring" cx="110" cy="110" r="38" />
+          <path class="chart-axis" d="M110 14V206M14 110H206" /><Dial cx={110} cy={110} r={96} step={10} />
+          <circle class="emblem-origin" cx="110" cy="110" r="3" /><circle class="chart-ring accent" cx="158" cy="62" r="11" /><circle class="emblem-body" cx="158" cy="62" r="5" />
+        </svg>
+        <span>55.68° N · 12.57° E</span>
+      </div>
     </div>
   </section>
 </Base>

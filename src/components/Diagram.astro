@@ -1,0 +1,100 @@
+---
+interface Props { id: string }
+const { id } = Astro.props;
+---
+{id === 'asterism' && (
+    <svg class="diagram-svg" viewBox="0 0 460 180" role="img" aria-label="Concept diagram: articles and notes are captured into a local store with an agent, which connects them into a graph">
+    <text class="diag-label-mono" x="14" y="16">01 / Capture</text>
+    <rect class="diag-box" x="14" y="46" width="104" height="36" rx="1" />
+    <text class="diag-label" x="28" y="68">Articles</text>
+    <rect class="diag-box" x="14" y="98" width="104" height="36" rx="1" />
+    <text class="diag-label" x="28" y="120">Notes</text>
+    <path class="diag-line" d="M118 64 H142 V116 H118 M142 90 H160" />
+    <polygon class="diag-arrow" points="166,90 159,86 159,94" />
+    <text class="diag-label-mono accent" x="168" y="16">02 / Local-first + agent</text>
+    <rect class="diag-box accent" x="168" y="28" width="126" height="124" rx="1" />
+    <rect class="diag-box" x="182" y="42" width="98" height="38" rx="1" />
+    <text class="diag-label" x="194" y="59">Knowledge base</text>
+    <text class="diag-label-mono" x="194" y="72">Local-first</text>
+    <line class="diag-line accent" x1="231" y1="84" x2="231" y2="96" />
+    <polygon class="diag-arrow accent" points="231,80 227,87 235,87" />
+    <polygon class="diag-arrow accent" points="231,100 227,93 235,93" />
+    <rect class="diag-box" x="182" y="100" width="98" height="38" rx="1" />
+    <text class="diag-label" x="194" y="117">Agent</text>
+    <text class="diag-label-mono" x="194" y="130">Inside the base</text>
+    <path class="diag-line accent" d="M294 90 H318" />
+    <polygon class="diag-arrow accent" points="324,90 317,86 317,94" />
+    <text class="diag-label-mono" x="326" y="16">03 / Connections</text>
+    <rect class="diag-box" x="326" y="28" width="120" height="124" rx="1" />
+    <circle class="chart-ring dashed" cx="386" cy="90" r="44" />
+    <path class="diag-line" d="M354 64 L352 120 L394 86 Z" />
+    <path class="diag-line dashed" d="M352 120 L420 124" />
+    <path class="diag-line accent" d="M424 58 L394 86 L420 124" />
+    <circle class="diag-node" cx="354" cy="64" r="5" />
+    <circle class="diag-node" cx="424" cy="58" r="4.5" />
+    <circle class="diag-node" cx="352" cy="120" r="4.5" />
+    <circle class="diag-node" cx="420" cy="124" r="5" />
+    <circle class="chart-ring accent" cx="394" cy="86" r="11" />
+    <circle class="diag-node accent" cx="394" cy="86" r="5" />
+    </svg>
+)}
+{id === 'parallax' && (
+    <svg class="diagram-svg" viewBox="0 0 382 150" role="img" aria-label="Concept diagram: a pull request fans out to parallel subagents whose findings merge into one evidence-backed review">
+    <text class="diag-label-mono" x="10" y="14">Change</text>
+    <text class="diag-label-mono accent" x="128" y="14">Parallel subagents</text>
+    <text class="diag-label-mono" x="290" y="14">Review</text>
+    <rect class="diag-box" x="10" y="54" width="76" height="52" rx="1" />
+    <text class="diag-label" x="22" y="78">Pull request</text>
+    <text class="diag-label-mono" x="22" y="92">Diff</text>
+    <path class="diag-line" d="M86 80 H122 M106 80 V42 H122 M106 80 V118 H122" />
+    <polygon class="diag-arrow" points="128,42 121,38 121,46" />
+    <polygon class="diag-arrow" points="128,80 121,76 121,84" />
+    <polygon class="diag-arrow" points="128,118 121,114 121,122" />
+    <rect class="diag-box" x="128" y="27" width="132" height="30" rx="1" />
+    <text class="diag-label" x="140" y="46">Angle A</text>
+    <rect class="diag-box" x="128" y="65" width="132" height="30" rx="1" />
+    <text class="diag-label" x="140" y="84">Angle B</text>
+    <rect class="diag-box accent" x="128" y="103" width="132" height="30" rx="1" />
+    <text class="diag-label" x="140" y="122">Agent-system scrutiny</text>
+    <path class="diag-line" d="M260 42 H274 V80 M260 80 H284" />
+    <path class="diag-line accent" d="M260 118 H274 V80" />
+    <polygon class="diag-arrow" points="290,80 283,76 283,84" />
+    <rect class="diag-box accent" x="290" y="44" width="82" height="72" rx="1" />
+    <circle class="diag-node accent" cx="331" cy="68" r="9" />
+    <path class="diag-check" d="M327 68 l3 3 l5 -6" />
+    <text class="diag-label" x="331" y="94" text-anchor="middle">Evidence</text>
+    <text class="diag-label-mono" x="331" y="106" text-anchor="middle">Shared</text>
+    </svg>
+)}
+{id === 'sanyi' && (
+    <svg class="diagram-svg" viewBox="0 0 382 150" role="img" aria-label="Concept diagram: a change contract and a diff meet at a check that reports whether the diff is within the contract">
+    <text class="diag-label-mono" x="10" y="14">Inputs</text>
+    <text class="diag-label-mono accent" x="164" y="14">Check</text>
+    <text class="diag-label-mono" x="270" y="14">Result</text>
+    <rect class="diag-box accent" x="10" y="30" width="130" height="42" rx="1" />
+    <text class="diag-label" x="22" y="49">Change contract</text>
+    <text class="diag-label-mono" x="22" y="62">Who may change what</text>
+    <rect class="diag-box" x="10" y="88" width="130" height="42" rx="1" />
+    <text class="diag-label" x="22" y="107">Diff</text>
+    <text class="diag-label-mono" x="22" y="120">Every change</text>
+    <path class="diag-line accent" d="M140 51 H152 V72 H158" />
+    <path class="diag-line" d="M140 109 H152 V88 H158" />
+    <polygon class="diag-arrow accent" points="164,72 157,68 157,76" />
+    <polygon class="diag-arrow" points="164,88 157,84 157,92" />
+    <rect class="diag-box" x="164" y="44" width="76" height="72" rx="1" />
+    <circle class="chart-ring outer" cx="202" cy="72" r="15" />
+    <circle class="chart-ring dashed" cx="202" cy="72" r="8.5" />
+    <circle class="diag-node accent" cx="202" cy="72" r="3" />
+    <text class="diag-label-mono" x="202" y="104" text-anchor="middle">Compare</text>
+    <path class="diag-line accent" d="M240 72 H254 V51 H264" />
+    <path class="diag-line dashed" d="M240 88 H254 V109 H264" />
+    <polygon class="diag-arrow accent" points="270,51 263,47 263,55" />
+    <polygon class="diag-arrow" points="270,109 263,105 263,113" />
+    <rect class="diag-box accent" x="270" y="30" width="102" height="42" rx="1" />
+    <text class="diag-label" x="282" y="49">Within contract</text>
+    <text class="diag-label-mono accent" x="282" y="62">Agreed</text>
+    <rect class="diag-box" x="270" y="88" width="102" height="42" rx="1" />
+    <text class="diag-label" x="282" y="107">Outside contract</text>
+    <text class="diag-label-mono" x="282" y="120">Flagged</text>
+    </svg>
+)}

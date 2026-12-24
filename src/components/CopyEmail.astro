@@ -1,20 +1,25 @@
 ---
+// Clicking copies the address. Without JavaScript or clipboard access it stays a normal email link.
+interface Props { class?: string; label?: string }
+const { class: className, label } = Astro.props;
 const email = 'akira.zhangy@gmail.com';
 ---
-<span class="copy"><button class="copy-email" type="button" title="Copy email address">{email}</button><span class="copy-status" role="status"></span></span>
+<span class="copy"><a class={className} href={`mailto:${email}`} data-email={email} aria-label={label} title="Copy email address">{!label && email}<slot /></a><span class="copy-status" role="status"></span></span>
 
 <script>
-  document.querySelectorAll<HTMLElement>('.copy').forEach((el) => {
-    const button = el.querySelector('button')!;
-    const status = el.querySelector<HTMLElement>('.copy-status')!;
+  document.querySelectorAll<HTMLAnchorElement>('[data-email]').forEach((link) => {
+    const status = link.parentElement!.querySelector('.copy-status')!;
     let timer = 0;
-    button.addEventListener('click', async () => {
+    link.addEventListener('click', async (event) => {
+      event.preventDefault();
+      const email = link.dataset.email!;
       try {
-        await navigator.clipboard.writeText(button.textContent!.trim());
+        await navigator.clipboard.writeText(email);
         status.textContent = 'Copied';
       } catch {
-        // Copying was blocked: select the address so it can be copied by hand.
-        getSelection()?.selectAllChildren(button);
+        // Copying was blocked: select the address, or open an email if there is only an icon.
+        if (!link.textContent!.includes(email)) { location.href = link.href; return; }
+        getSelection()?.selectAllChildren(link);
         status.textContent = 'Selected';
       }
       clearTimeout(timer);
