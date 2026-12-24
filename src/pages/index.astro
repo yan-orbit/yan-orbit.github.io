@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import CopyEmail from '../components/CopyEmail.astro';
 import { projects, links } from '../data/projects';
-import { experience, education } from '../data/background';
+import { experience, education, stack } from '../data/background';
 import { getPosts, formatDate } from '../data/posts';
 const posts = (await getPosts()).slice(0, 5);
 const at = (id: string) => projects.find((p) => p.id === id)!;
@@ -59,6 +59,21 @@ const at = (id: string) => projects.find((p) => p.id === id)!;
         <li>
           <span class="meta">{e.period}</span>
           <div><h3>{e.role}, {e.place}</h3><p>{e.text}</p></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="stack">
+    <h2>Stack</h2>
+    <ul class="history">
+      {stack.map((s) => (
+        <li>
+          <h3 class="area">{s.area}</h3>
+          <div>
+            <ul class="tools">{s.tools.map((t) => <li>{t}</li>)}</ul>
+            <p>{s.use}</p>
+          </div>
         </li>
       ))}
     </ul>
