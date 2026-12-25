@@ -1,11 +1,11 @@
 ---
-title: "2026"
+title: 2026 in review
 description: >-
   My 2026 in review: starting work, moving, travelling, tennis and some
   thoughts.
 date: 2026-12-25
 lang: en
-draft: true
+draft: false
 ---
 > 莫听穿林打叶声，何妨吟啸且徐行。
 >
@@ -85,7 +85,7 @@ The most special views are often in places where few people go. To get there you
 
 ## Some thoughts
 
-### Experience can help you, and it can also limit you
+### a. Experience can help you, and it can also limit you
 
 New people often have a fresh perspective. When you have worked in one field for a long time, your experience helps you make decisions, but it can also limit you without you noticing.
 
@@ -95,7 +95,7 @@ Shunryu Suzuki wrote in *Zen Mind, Beginner’s Mind*: “In the beginner’s mi
 
 How do I notice when my experience is limiting me? I will probably be thinking about this for a long time. What I do now is talk to people who are new to the field or work in other industries, because they often ask questions that I no longer ask.
 
-### What is more important in the age of AI
+### b. What is more important in the age of AI
 
 AI has put everyone on the same starting line when it comes to learning tech. The difference is how fast each person learns and adapts.
 
@@ -103,7 +103,7 @@ That’s why I think communication, and your own personality and charm, are beco
 
 Health is just as important. The longer you work, the more you depend on your energy and your body.
 
-### Personal agents and privacy
+### c. Personal agents and privacy
 
 I started using a personal agent this year, which was interesting. I first used Dots from OpenAI and then switched to Muse from Meta. Muse works better for me.
 
@@ -111,7 +111,7 @@ I’m also worried about privacy. The more a personal agent knows about you, the
 
 ## Next year
 
-I hope I will be healthy and open-minded next year. I want to go to places I haven’t been to and meet different people, so that my thinking, my life and my circle don’t get stuck. I also want to keep learning from people who are better than me, and keep a beginner’s mind (aka 见贤思齐). As I get more experience, I need to remind myself not to be someone who likes to lecture other people (aka 好为人师).
+I hope I will be more healthy and open-minded next year. I want to go to places I haven’t been to and meet different people, so that my thinking, my life and my circle don’t get stuck. I also want to keep learning from people who are better than me, and keep a beginner’s mind (aka 见贤思齐). As I get more experience, I need to remind myself not to be someone who likes to lecture other people (aka 好为人师).
 
 AI is developing so fast that there are no answers to many things yet. Rilke wrote in a letter to a young poet: “Live the questions now.” There is also something in psychology called the fresh start effect, which means that people are more motivated to start again at moments like a new year. So I will take these questions with me into the new year and start from zero again, like in tennis.
 
