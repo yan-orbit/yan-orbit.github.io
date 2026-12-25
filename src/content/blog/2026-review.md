@@ -97,9 +97,7 @@ How do I notice when my experience is limiting me? I will probably be thinking a
 
 ### b. What is more important in the age of AI
 
-AI has put everyone on the same starting line when it comes to learning tech. The difference is how fast each person learns and adapts.
-
-That’s why I think communication, and your own personality and charm, are becoming more important. After I started working, I was a bit too into the tech and didn’t pay enough attention to this. I want to change that next year.
+AI has put everyone on the same starting line when it comes to learning tech. The difference is how fast each person learns and adapts. That’s why I think sofe skills like communication, and your own personality, are becoming more important. 
 
 Health is just as important. The longer you work, the more you depend on your energy and your body.
 
