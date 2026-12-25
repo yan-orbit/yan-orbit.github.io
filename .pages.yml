@@ -1,0 +1,58 @@
+# Settings for the blog editor at https://app.pagescms.org
+# The fields must match the schema in src/content.config.ts.
+media:
+  input: src/assets/blog
+  # Relative to a post in src/content/blog, so that Astro finds and resizes the image.
+  output: ../../assets/blog
+  extensions: [jpg, jpeg, png, webp, avif, gif, svg]
+  rename: safe
+  maxsize: 10MB
+
+content:
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    # Image paths are relative, so every post stays in this one folder.
+    subfolders: false
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        description: One sentence, shown in the blog list and in search results.
+        type: text
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: lang
+        label: Language
+        type: select
+        required: true
+        default: en
+        options:
+          values:
+            - { value: en, label: English }
+            - { value: zh-CN, label: 中文 }
+      - name: draft
+        label: Draft
+        description: Turn this off and save to publish the post.
+        type: boolean
+        default: true
+      - name: body
+        label: Text
+        type: rich-text
