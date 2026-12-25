@@ -3,7 +3,7 @@ title: tst
 description: test
 date: 2026-12-25
 lang: en
-draft: true
+draft: false
 ---
 sdfasdfwefdsgd 
 
