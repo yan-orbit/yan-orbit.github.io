@@ -103,9 +103,7 @@ Health is just as important. The longer you work, the more you depend on your en
 
 ### c. Personal agents and privacy
 
-I started using a personal agent this year, which was interesting. I first used Dots from OpenAI and then switched to Muse from Meta. Muse works better for me.
-
-I’m also worried about privacy. The more a personal agent knows about you, the more it can help you, but you have to give it your personal information. I work in AI, and I still don’t fully trust it. I will keep using it, but I need to think more about what I can share with it and what I should keep to myself.
+I started using a personal agent this year, which was interesting. I first used Dots from OpenAI and then switched to Muse from Meta. I’m also worried about privacy. The more a personal agent knows about you, the more it can help you, but you have to give it your personal information. I work in AI, and I still don’t fully trust it. I will keep using it, but I need to think more about what I can share with it and what I should keep to myself.
 
 ## Next year
 
